@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations | Café Bloom</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="logo">café bloom<span>.</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Shop</a>
+        <a href="about.html">Our Story</a>
+        <a href="reservations.html" class="active">Reservations</a>
+        <a href="cart.html">Bag</a>
+    </nav>
+</header>
+
+<main class="reservation-page">
+    <section class="reservation-visual">
+        <p class="eyebrow">SLOW DOWN A LITTLE</p>
+        <h1>Save a seat for <em>yourself.</em></h1>
+        <p>
+            Whether it's a catch-up with friends or a quiet afternoon,
+            there's always a place for you at Café Bloom.
+        </p>
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000"
+             alt="Warm and welcoming café interior">
+    </section>
+
+    <section class="reservation-form-section">
+        <p class="eyebrow">YOUR LITTLE GET-TOGETHER</p>
+        <h2>Make a reservation</h2>
+
+        <form class="editorial-form" onsubmit="submitCafeReservation(event)">
+            <label for="reservationName">Your name</label>
+            <input type="text" id="reservationName" name="name"
+                   placeholder="Your name" required>
+
+            <label for="reservationEmail">Email address</label>
+            <input type="email" id="reservationEmail" name="email"
+                   placeholder="you@example.com" required>
+
+            <label for="reservationPhone">Phone number</label>
+            <input type="tel" id="reservationPhone" name="phone"
+                   placeholder="Your phone number" required>
+
+            <label for="reservationDate">Date</label>
+            <input type="date" id="reservationDate" name="date"
+                   min="" required>
+
+            <label for="reservationTime">Preferred time</label>
+            <input type="time" id="reservationTime" name="time" required>
+
+            <label for="guestCount">Number of guests</label>
+            <select id="guestCount" name="guests" required>
+                <option value="">Select guests</option>
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+            </select>
+
+            <label for="reservationMessage">Anything we should know? (Optional)</label>
+            <textarea id="reservationMessage" name="message"
+                      placeholder="Special requests..."></textarea>
+
+            <button type="submit" class="btn btn-primary form-submit">
+                Reserve my table
+            </button>
+        </form>
+    </section>
+</main>
+
+<footer class="bloom-footer">
+    <a href="index.html" class="logo">café bloom<span>.</span></a>
+    <p>A little pause in your everyday.</p>
+    <span>© 2026 Café Bloom</span>
+</footer>
+
+<script src="js/main.js"></script>
+
+<script>
+    // Set the earliest selectable reservation date to today.
+    document.getElementById("reservationDate").min =
+        new Date().toLocaleDateString("en-CA");
+
+    async function submitCafeReservation(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const button = form.querySelector('button[type="submit"]');
+
+        const reservation = {
+            name: document.getElementById("reservationName").value.trim(),
+            email: document.getElementById("reservationEmail").value.trim(),
+            phone: document.getElementById("reservationPhone").value.trim(),
+            date: document.getElementById("reservationDate").value,
+            time: document.getElementById("reservationTime").value,
+            guests: document.getElementById("guestCount").value,
+            message: document.getElementById("reservationMessage").value.trim()
+        };
+
+        button.disabled = true;
+        button.textContent = "Submitting...";
+
+        try {
+            const response = await fetch("backend/place_reservation.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(reservation)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to submit reservation.");
+            }
+
+            if (!data.reservation_id) {
+                throw new Error("Reservation saved, but no booking ID was returned. Please contact the café.");
+            }
+
+            alert(
+                "Your reservation has been submitted! ♡\n" +
+                "Booking ID: RS" +
+                String(data.reservation_id).padStart(3, "0") +
+                "\nOur team will review your booking."
+            );
+
+            form.reset();
+
+        } catch (error) {
+            alert(error.message);
+            console.error("Reservation error:", error);
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Reserve my table";
+        }
+    }
+</script>
+
+</body>
+</html>

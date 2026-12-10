@@ -1,0 +1,1212 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --pink: #f4e1e4;
+    --dark-pink: #b97888;
+    --cream: #fffaf5;
+    --brown: #55443e;
+    --text: #493b36;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #faf7f3;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 1px solid #eee5df;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+.sidebar h2 span {
+    color: var(--dark-pink);
+}
+
+.sidebar-label,
+.eyebrow {
+    color: #a78d82;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: var(--text);
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--pink);
+    color: #8e5967;
+}
+
+.sidebar .store-link {
+    margin-top: auto;
+    background: var(--cream);
+}
+
+.admin-main {
+    flex: 1;
+    padding: 38px;
+    min-width: 0;
+}
+
+.admin-topbar,
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.admin-topbar h1,
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.admin-topbar p {
+    color: #8c7971;
+    font-size: 14px;
+}
+
+.admin-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--pink);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.admin-card,
+.page-card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #f0e9e3;
+}
+
+.stat-card p {
+    color: #88766e;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.stat-card span {
+    font-size: 12px;
+    color: #729273;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.admin-card h2,
+.page-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+}
+
+.card-heading a {
+    color: var(--dark-pink);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    color: #9a8880;
+    font-weight: 500;
+    padding: 13px 10px;
+}
+
+td {
+    padding: 16px 10px;
+    border-top: 1px solid #f1ebe6;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.completed {
+    background: #e3eee1;
+    color: #537b53;
+}
+
+.pending {
+    background: #fff0d9;
+    color: #a77a38;
+}
+
+.preparing {
+    background: #eee6f6;
+    color: #80629b;
+}
+
+.popular-item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1ebe6;
+}
+
+.popular-item > span {
+    font-size: 25px;
+}
+
+.popular-item strong {
+    font-size: 13px;
+}
+
+.popular-item p {
+    color: #9a8880;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.quick-actions {
+    margin-top: 22px;
+}
+
+.quick-actions a {
+    display: inline-block;
+    margin: 5px 10px 5px 0;
+    padding: 12px 18px;
+    background: var(--pink);
+    color: var(--brown);
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.admin-btn {
+    border: none;
+    background: var(--dark-pink);
+    color: white;
+    padding: 11px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.admin-input {
+    padding: 11px 14px;
+    border: 1px solid #eaded7;
+    border-radius: 9px;
+    font-family: inherit;
+    margin-bottom: 15px;
+}
+
+.stock-low {
+    color: #b9784e;
+    font-weight: 600;
+}
+
+@media(max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 10px;
+    }
+
+    .sidebar .store-link {
+        margin-top: 5px;
+    }
+
+    .admin-main {
+        padding: 20px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+}
+
+/* ==========================================
+   CAFÉ BLOOM — ADMIN DASHBOARD REDESIGN
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+.bloom-admin {
+    --admin-bg: #eeede2;
+    --admin-cream: #f7f5ed;
+    --admin-card: #fffef9;
+    --admin-sage: #d4d8c5;
+    --admin-olive: #77815d;
+    --admin-green: #293b24;
+    --admin-dark: #192b19;
+    --admin-text: #34402f;
+    --admin-muted: #817f70;
+    --admin-border: rgba(41, 59, 36, 0.15);
+
+    margin: 0;
+    background: var(--admin-bg);
+    color: var(--admin-text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.bloom-admin *,
+.bloom-admin *::before,
+.bloom-admin *::after {
+    box-sizing: border-box;
+}
+
+.bloom-admin a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* MAIN LAYOUT */
+
+.bloom-admin .admin-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.bloom-admin .admin-sidebar {
+    background: var(--admin-dark);
+    color: #f4f1e7;
+    padding: 35px 22px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.bloom-admin .admin-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    color: #f3f0e5;
+    margin-bottom: 85px;
+}
+
+.bloom-admin .admin-logo span {
+    color: #b9c29e;
+}
+
+.bloom-admin .sidebar-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a6ae91;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.bloom-admin .admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.bloom-admin .admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 13px;
+    font-size: 13px;
+    color: #d9ddcf;
+    border: 1px solid transparent;
+    transition: 0.25s ease;
+}
+
+.bloom-admin .admin-nav a span {
+    font-size: 10px;
+    color: #9ba68a;
+    letter-spacing: 1px;
+}
+
+.bloom-admin .admin-nav a:hover,
+.bloom-admin .admin-nav a.active {
+    background: #394a32;
+    border-color: rgba(255,255,255,0.12);
+    color: #fffef8;
+}
+
+.bloom-admin .sidebar-bottom {
+    margin-top: auto;
+    padding-top: 35px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.bloom-admin .sidebar-bottom span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a6ae91;
+}
+
+.bloom-admin .sidebar-bottom p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #f3f0e5;
+    margin-bottom: 0;
+}
+
+/* MAIN AREA */
+
+.bloom-admin .admin-main {
+    min-width: 0;
+    padding: 45px 4.5%;
+    background: var(--admin-cream);
+}
+
+.bloom-admin .admin-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.bloom-admin .admin-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--admin-olive);
+    margin: 0 0 10px;
+}
+
+.bloom-admin .admin-topbar h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 4vw, 52px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--admin-green);
+    margin: 0;
+}
+
+.bloom-admin .admin-topbar h1 span {
+    color: var(--admin-olive);
+}
+
+.bloom-admin .admin-subtitle {
+    color: var(--admin-muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.bloom-admin .admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.bloom-admin .profile-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--admin-sage);
+    color: var(--admin-green);
+    display: grid;
+    place-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+}
+
+.bloom-admin .admin-profile strong,
+.bloom-admin .admin-profile span {
+    display: block;
+    font-size: 12px;
+}
+
+.bloom-admin .admin-profile span {
+    color: var(--admin-muted);
+    margin-top: 4px;
+}
+
+/* STAT CARDS */
+
+.bloom-admin .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.bloom-admin .stat-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    padding: 25px;
+    min-height: 165px;
+}
+
+.bloom-admin .stat-card > p {
+    font-size: 12px;
+    color: var(--admin-muted);
+    margin: 0;
+}
+
+.bloom-admin .stat-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 37px;
+    font-weight: 600;
+    color: var(--admin-green);
+    margin: 16px 0 8px;
+}
+
+.bloom-admin .stat-note {
+    font-size: 11px;
+    color: var(--admin-olive);
+}
+
+.bloom-admin .stat-decoration {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--admin-sage);
+}
+
+/* DASHBOARD PANELS */
+
+.bloom-admin .dashboard-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);
+    gap: 22px;
+    align-items: stretch;
+    margin-bottom: 25px;
+}
+
+.bloom-admin .admin-panel {
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    padding: 28px;
+    min-width: 0;
+}
+
+.bloom-admin .panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.bloom-admin .panel-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 600;
+    color: var(--admin-green);
+    margin: 0;
+}
+
+.bloom-admin .panel-description {
+    color: var(--admin-muted);
+    font-size: 12px;
+    margin: 12px 0 22px;
+}
+
+.bloom-admin .admin-text-link,
+.bloom-admin .panel-bottom-link {
+    color: var(--admin-olive);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bloom-admin .panel-bottom-link {
+    display: inline-block;
+    margin-top: 22px;
+}
+
+/* TABLE */
+
+.bloom-admin .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bloom-admin .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.bloom-admin .admin-table th {
+    color: var(--admin-muted);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.bloom-admin .admin-table td {
+    font-size: 11px;
+    padding: 19px 10px;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.bloom-admin .admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bloom-admin .status {
+    display: inline-block;
+    padding: 7px 11px;
+    font-size: 10px;
+    border-radius: 30px;
+}
+
+.bloom-admin .status.completed {
+    color: #476b45;
+    background: #e3ecdd;
+}
+
+.bloom-admin .status.pending {
+    color: #94703d;
+    background: #f6ecd5;
+}
+
+/* POPULAR DRINKS */
+
+.bloom-admin .popular-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.bloom-admin .popular-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.bloom-admin .drink-number {
+    color: var(--admin-olive);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+}
+
+.bloom-admin .drink-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.bloom-admin .drink-info h3 {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 5px;
+    color: var(--admin-green);
+}
+
+.bloom-admin .drink-info p {
+    font-size: 10px;
+    color: var(--admin-muted);
+    margin: 0;
+}
+
+.bloom-admin .popular-item > strong {
+    font-size: 10px;
+    color: var(--admin-olive);
+    white-space: nowrap;
+}
+
+/* QUICK ACTIONS */
+
+.bloom-admin .quick-actions {
+    margin-bottom: 25px;
+}
+
+.bloom-admin .action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.bloom-admin .action-card {
+    position: relative;
+    padding: 23px;
+    background: var(--admin-cream);
+    border: 1px solid var(--admin-border);
+    transition: 0.25s ease;
+}
+
+.bloom-admin .action-card:hover {
+    background: var(--admin-sage);
+    transform: translateY(-3px);
+}
+
+.bloom-admin .action-icon {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--admin-olive);
+    font-size: 18px;
+}
+
+.bloom-admin .action-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 18px 0 8px;
+    color: var(--admin-green);
+}
+
+.bloom-admin .action-card p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--admin-muted);
+}
+
+.bloom-admin .action-arrow {
+    display: block;
+    text-align: right;
+    color: var(--admin-olive);
+}
+
+/* FOOTER */
+
+.bloom-admin .admin-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--admin-border);
+}
+
+.bloom-admin .admin-footer span {
+    color: var(--admin-olive);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.bloom-admin .admin-footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--admin-muted);
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .bloom-admin .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bloom-admin .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+
+    .bloom-admin .action-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .bloom-admin .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .bloom-admin .admin-sidebar {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .bloom-admin .admin-logo {
+        margin-bottom: 22px;
+    }
+
+    .bloom-admin .sidebar-label,
+    .bloom-admin .sidebar-bottom {
+        display: none;
+    }
+
+    .bloom-admin .admin-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .bloom-admin .admin-nav a {
+        white-space: nowrap;
+        padding: 12px;
+    }
+
+    .bloom-admin .admin-main {
+        padding: 30px 18px;
+    }
+
+    .bloom-admin .admin-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .bloom-admin .dashboard-stats {
+        gap: 10px;
+    }
+
+    .bloom-admin .stat-card {
+        padding: 17px;
+        min-height: 145px;
+    }
+
+    .bloom-admin .stat-card h2 {
+        font-size: 30px;
+    }
+
+    .bloom-admin .admin-panel {
+        padding: 20px 15px;
+    }
+
+    .bloom-admin .action-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bloom-admin .admin-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* =========================================
+   CAFÉ BLOOM - ADMIN INNER PAGES
+========================================= */
+
+.bloom-admin {
+    margin: 0;
+    min-height: 100vh;
+    background: #eaeadd;
+    color: #293526;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+}
+
+.bloom-admin * {
+    box-sizing: border-box;
+}
+
+.bloom-admin .admin-sidebar {
+    width: 245px;
+    min-height: 100vh;
+    background: #293b24;
+    color: #f2f0e5;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.bloom-admin .admin-brand {
+    color: #f2f0e5;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 65px;
+}
+
+.bloom-admin .admin-brand span {
+    color: #b6bea3;
+}
+
+.bloom-admin .sidebar-label {
+    color: #b6bea3;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.bloom-admin .admin-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.bloom-admin .admin-sidebar nav a {
+    color: #d2d5bf;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 5px;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.bloom-admin .admin-sidebar nav a:hover,
+.bloom-admin .admin-sidebar nav a.active {
+    background: #46563b;
+    color: #fffef8;
+}
+
+.bloom-admin .sidebar-back {
+    margin-top: auto;
+    color: #d2d5bf;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.bloom-admin .admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.bloom-admin .admin-topbar {
+    min-height: 105px;
+    padding: 25px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(41, 59, 36, 0.15);
+}
+
+.bloom-admin .admin-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #737c57;
+    margin: 0 0 7px;
+}
+
+.bloom-admin .admin-topbar h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 34px;
+    font-weight: 500;
+    margin: 0;
+    color: #293b24;
+}
+
+.bloom-admin .admin-profile {
+    background: #d2d5bf;
+    color: #293b24;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.bloom-admin .admin-content {
+    padding: 35px 5% 60px;
+}
+
+.bloom-admin .admin-page-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.bloom-admin .admin-page-intro h2,
+.bloom-admin .panel-heading h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin: 0 0 5px;
+    color: #293b24;
+}
+
+.bloom-admin .admin-page-intro p,
+.bloom-admin .panel-heading p {
+    color: #777967;
+    font-size: 12px;
+    margin: 0;
+}
+
+.bloom-admin .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 30px;
+}
+
+.bloom-admin .admin-card {
+    background: #f2f0e5;
+    border: 1px solid rgba(41, 59, 36, 0.12);
+    border-radius: 7px;
+    padding: 22px;
+}
+
+.bloom-admin .admin-card p {
+    color: #737c57;
+    font-size: 12px;
+    margin: 0 0 13px;
+}
+
+.bloom-admin .admin-card h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #293b24;
+    font-size: 34px;
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+
+.bloom-admin .admin-card span {
+    color: #92917f;
+    font-size: 10px;
+}
+
+.bloom-admin .admin-panel {
+    background: #f2f0e5;
+    border: 1px solid rgba(41, 59, 36, 0.12);
+    border-radius: 7px;
+    padding: 25px;
+    overflow: hidden;
+}
+
+.bloom-admin .panel-heading {
+    margin-bottom: 22px;
+}
+
+.bloom-admin .admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bloom-admin .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+.bloom-admin .admin-table th {
+    color: #737c57;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 14px 12px;
+    border-bottom: 1px solid rgba(41, 59, 36, 0.2);
+}
+
+.bloom-admin .admin-table td {
+    color: #514b3b;
+    font-size: 12px;
+    padding: 17px 12px;
+    border-bottom: 1px solid rgba(41, 59, 36, 0.1);
+}
+
+.bloom-admin .admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bloom-admin .status-pill {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.bloom-admin .status-pill.completed {
+    background: #dce5d3;
+    color: #405a36;
+}
+
+.bloom-admin .status-pill.pending {
+    background: #f1e4c9;
+    color: #8a672b;
+}
+
+.bloom-admin .status-pill.preparing {
+    background: #e4e3d1;
+    color: #686b43;
+}
+
+.bloom-admin .status-pill.cancelled {
+    background: #ead8d0;
+    color: #925b49;
+}
+
+.bloom-admin .admin-action {
+    background: transparent;
+    border: 1px solid #737c57;
+    color: #46563b;
+    padding: 7px 11px;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.bloom-admin .admin-action:hover {
+    background: #293b24;
+    color: #fffef8;
+}
+
+.bloom-admin .admin-primary {
+    background: #293b24;
+    color: #fffef8;
+    border: none;
+    padding: 12px 19px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: 0.2s;
+}
+
+.bloom-admin .admin-primary:hover {
+    background: #737c57;
+}
+
+@media (max-width: 950px) {
+    .bloom-admin .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bloom-admin .admin-sidebar {
+        width: 205px;
+        padding: 28px 18px;
+    }
+}
+
+@media (max-width: 650px) {
+    .bloom-admin {
+        display: block;
+    }
+
+    .bloom-admin .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .bloom-admin .admin-brand {
+        margin-bottom: 18px;
+    }
+
+    .bloom-admin .sidebar-label,
+    .bloom-admin .sidebar-back {
+        display: none;
+    }
+
+    .bloom-admin .admin-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .bloom-admin .admin-sidebar nav a {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .bloom-admin .admin-content {
+        padding: 25px 17px;
+    }
+
+    .bloom-admin .admin-topbar {
+        padding: 20px 17px;
+    }
+
+    .bloom-admin .admin-stats {
+        gap: 10px;
+    }
+
+    .bloom-admin .admin-card {
+        padding: 15px;
+    }
+
+    .bloom-admin .admin-page-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .bloom-admin .admin-panel {
+        padding: 17px;
+    }
+}

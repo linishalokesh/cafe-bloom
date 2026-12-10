@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Café Bloom Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="bloom-admin">
+
+    <aside class="admin-sidebar">
+        <a href="../index.html" class="admin-brand">café <span>bloom.</span></a>
+        <p class="sidebar-label">MANAGEMENT</p>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="orders.html" class="active">Orders</a>
+            <a href="products.html">Drinks</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="reservations.html">Reservations</a>
+        </nav>
+        <a href="../index.html" class="sidebar-back">← Back to website</a>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div>
+                <p class="admin-eyebrow">CAFÉ BLOOM / MANAGEMENT</p>
+                <h1>Orders</h1>
+            </div>
+            <span class="admin-profile">Admin</span>
+        </header>
+
+        <section class="admin-content">
+            <div class="admin-page-intro">
+                <div>
+                    <h2>Order overview</h2>
+                    <p>Keep track of customer orders and their progress.</p>
+                </div>
+            </div>
+
+            <div class="admin-stats">
+                <article class="admin-card">
+                    <p>Total orders</p>
+                    <h2 id="totalOrders">0</h2>
+                    <span>All-time orders</span>
+                </article>
+
+                <article class="admin-card">
+                    <p>Pending</p>
+                    <h2 id="pendingOrders">0</h2>
+                    <span>Awaiting preparation</span>
+                </article>
+
+                <article class="admin-card">
+                    <p>Preparing</p>
+                    <h2 id="preparingOrders">0</h2>
+                    <span>Currently in progress</span>
+                </article>
+
+                <article class="admin-card">
+                    <p>Completed</p>
+                    <h2 id="completedOrders">0</h2>
+                    <span>Successfully served</span>
+                </article>
+            </div>
+
+            <section class="admin-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent orders</h2>
+                        <p>Review and manage incoming orders.</p>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <tr>
+                                <td colspan="7">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+        }
+
+        function getNextStatus(status) {
+            if (status === "pending" || status === "confirmed") return "preparing";
+            if (status === "preparing") return "ready";
+            if (status === "ready") return "completed";
+            return null;
+        }
+
+        function getActionLabel(status) {
+            if (status === "pending" || status === "confirmed") return "Start preparing";
+            if (status === "preparing") return "Mark ready";
+            if (status === "ready") return "Complete order";
+            return "";
+        }
+
+        function getStatusClass(status) {
+            if (status === "completed") return "completed";
+            if (status === "preparing" || status === "ready") return "preparing";
+            if (status === "cancelled") return "cancelled";
+            return "pending";
+        }
+
+        async function loadOrders() {
+            const table = document.getElementById("ordersTable");
+
+            try {
+                const response = await fetch("../backend/admin_orders.php");
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.message || "Could not load orders.");
+                }
+
+                document.getElementById("totalOrders").textContent = data.stats.total;
+                document.getElementById("pendingOrders").textContent = data.stats.pending;
+                document.getElementById("preparingOrders").textContent = data.stats.preparing;
+                document.getElementById("completedOrders").textContent = data.stats.completed;
+
+                if (data.orders.length === 0) {
+                    table.innerHTML = '<tr><td colspan="7">No orders found yet.</td></tr>';
+                    return;
+                }
+
+                table.innerHTML = data.orders.map(order => {
+                    const nextStatus = getNextStatus(order.order_status);
+                    const action = nextStatus
+                        ? `<button class="admin-action" onclick="updateOrder(${Number(order.order_id)}, '${nextStatus}', this)">${getActionLabel(order.order_status)}</button>`
+                        : "—";
+
+                    return `
+                        <tr>
+                            <td>#CB${String(order.order_id).padStart(3, "0")}</td>
+                            <td>${escapeHTML(order.customer_name)}</td>
+                            <td>${escapeHTML(order.items || "No items")}</td>
+                            <td>₹${Number(order.total_amount).toFixed(2)}</td>
+                            <td>${escapeHTML(order.order_time)}</td>
+                            <td>
+                                <span class="status-pill ${getStatusClass(order.order_status)}">
+                                    ${escapeHTML(order.order_status)}
+                                </span>
+                            </td>
+                            <td>${action}</td>
+                        </tr>
+                    `;
+                }).join("");
+
+            } catch (error) {
+                console.error(error);
+                table.innerHTML = '<tr><td colspan="7">Unable to load orders. Please check the backend.</td></tr>';
+            }
+        }
+
+        async function updateOrder(orderId, nextStatus, button) {
+            button.disabled = true;
+            button.textContent = "Updating...";
+
+            try {
+                const response = await fetch("../backend/update_order_status.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        order_id: orderId,
+                        status: nextStatus
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.message || "Status update failed.");
+                }
+
+                await loadOrders();
+
+            } catch (error) {
+                alert(error.message);
+                button.disabled = false;
+                button.textContent = getActionLabel(
+                    button.closest("tr").querySelector(".status-pill").textContent.trim()
+                );
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadOrders);
+    </script>
+
+</body>
+</html>

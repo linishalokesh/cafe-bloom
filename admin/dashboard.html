@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Café Bloom Admin</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="bloom-admin">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <a href="../index.html" class="admin-logo">
+            CAFÉ BLOOM<span>.</span>
+        </a>
+
+        <p class="sidebar-label">MANAGEMENT</p>
+
+        <nav class="admin-nav">
+            <a href="dashboard.html" class="active">
+                <span>01</span> Dashboard
+            </a>
+
+            <a href="orders.html">
+                <span>02</span> Orders
+            </a>
+
+            <a href="products.html">
+                <span>03</span> Drinks
+            </a>
+
+            <a href="inventory.html">
+                <span>04</span> Inventory
+            </a>
+
+            <a href="reservations.html">
+                <span>05</span> Reservations
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>CAFÉ BLOOM ADMIN</span>
+            <p>Made with care.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- TOP HEADER -->
+        <header class="admin-topbar">
+            <div>
+                <p class="admin-eyebrow">WELCOME BACK</p>
+                <h1>Good evening, Admin<span>.</span></h1>
+                <p class="admin-subtitle">
+                    Here's what's happening at Café Bloom today.
+                </p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-circle">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Café Manager</span>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- OVERVIEW CARDS -->
+        <section class="dashboard-stats">
+
+            <article class="stat-card">
+                <p>Total Revenue</p>
+                <h2>₹24,850</h2>
+                <span class="stat-note">Today's earnings</span>
+                <div class="stat-decoration">₹</div>
+            </article>
+
+            <article class="stat-card">
+                <p>Total Orders</p>
+                <h2>186</h2>
+                <span class="stat-note">Orders received</span>
+                <div class="stat-decoration">#</div>
+            </article>
+
+            <article class="stat-card">
+                <p>Reservations</p>
+                <h2>24</h2>
+                <span class="stat-note">Table bookings</span>
+                <div class="stat-decoration">✳</div>
+            </article>
+
+            <article class="stat-card">
+                <p>Drinks Available</p>
+                <h2>12</h2>
+                <span class="stat-note">Menu selections</span>
+                <div class="stat-decoration">◌</div>
+            </article>
+
+        </section>
+
+
+        <!-- MAIN DASHBOARD GRID -->
+        <section class="dashboard-content">
+
+            <!-- RECENT ORDERS -->
+            <div class="admin-panel recent-orders">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="admin-eyebrow">ORDER ACTIVITY</p>
+                        <h2>Recent orders</h2>
+                    </div>
+
+                    <a href="orders.html" class="admin-text-link">
+                        View all ↗
+                    </a>
+                </div>
+
+                <p class="panel-description">
+                    A look at the latest customer orders.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Drink</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>#B101</td>
+                                <td>Ananya</td>
+                                <td>Strawberry Matcha</td>
+                                <td>₹220</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#B102</td>
+                                <td>Riya</td>
+                                <td>Classic Iced Matcha</td>
+                                <td>₹180</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#B103</td>
+                                <td>Meera</td>
+                                <td>Dirty Matcha</td>
+                                <td>₹230</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>#B104</td>
+                                <td>Arjun</td>
+                                <td>Caramel Cloud Latte</td>
+                                <td>₹190</td>
+                                <td><span class="status pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <a href="orders.html" class="panel-bottom-link">
+                    Explore all orders →
+                </a>
+
+            </div>
+
+
+            <!-- POPULAR DRINKS -->
+            <div class="admin-panel popular-drinks">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="admin-eyebrow">CUSTOMER FAVOURITES</p>
+                        <h2>Popular drinks</h2>
+                    </div>
+                </div>
+
+                <p class="panel-description">
+                    The drinks everyone is loving.
+                </p>
+
+                
+<div class="popular-list">
+
+    <div class="popular-item">
+        <div class="drink-number">01</div>
+        <div class="drink-info">
+            <h3>Strawberry Cloud Matcha</h3>
+            <p>Matcha Signature</p>
+        </div>
+        <strong>86 sold</strong>
+    </div>
+
+    <div class="popular-item">
+        <div class="drink-number">02</div>
+        <div class="drink-info">
+            <h3>Original Matcha</h3>
+            <p>Matcha Classic</p>
+        </div>
+        <strong>72 sold</strong>
+    </div>
+
+    <div class="popular-item">
+        <div class="drink-number">03</div>
+        <div class="drink-info">
+            <h3>Mango Matcha</h3>
+            <p>Matcha Signature</p>
+        </div>
+        <strong>58 sold</strong>
+    </div>
+
+    <div class="popular-item">
+        <div class="drink-number">04</div>
+        <div class="drink-info">
+            <h3>Blue Cloud Matcha Latte</h3>
+            <p>Matcha Signature</p>
+        </div>
+        <strong>41 sold</strong>
+    </div>
+
+</div>
+
+
+                <a href="products.html" class="panel-bottom-link">
+                    Manage drinks →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="admin-panel quick-actions">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="admin-eyebrow">YOUR WORKSPACE</p>
+                    <h2>Quick actions</h2>
+                </div>
+            </div>
+
+            <div class="action-grid">
+
+                <a href="orders.html" class="action-card">
+                    <span class="action-icon">01</span>
+                    <h3>Manage orders</h3>
+                    <p>Review and update customer orders.</p>
+                    <span class="action-arrow">↗</span>
+                </a>
+
+                <a href="products.html" class="action-card">
+                    <span class="action-icon">02</span>
+                    <h3>Manage drinks</h3>
+                    <p>View and organise the drinks menu.</p>
+                    <span class="action-arrow">↗</span>
+                </a>
+
+                <a href="inventory.html" class="action-card">
+                    <span class="action-icon">03</span>
+                    <h3>Check inventory</h3>
+                    <p>Keep track of café ingredients.</p>
+                    <span class="action-arrow">↗</span>
+                </a>
+
+                <a href="reservations.html" class="action-card">
+                    <span class="action-icon">04</span>
+                    <h3>Reservations</h3>
+                    <p>View and manage table bookings.</p>
+                    <span class="action-arrow">↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="admin-footer">
+            <span>CAFÉ BLOOM ADMINISTRATION</span>
+            <p>A little pause in your everyday.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/admin.js"></script>
+
+</body>
+</html>

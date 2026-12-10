@@ -1,0 +1,9 @@
+
+# Database credentials
+backend/db.php
+
+# Database backups
+*.sql
+
+# Mac system files
+.DS_Store

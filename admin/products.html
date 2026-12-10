@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drinks | Café Bloom Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="bloom-admin">
+
+    <aside class="admin-sidebar">
+        <a href="../index.html" class="admin-brand">café <span>bloom.</span></a>
+        <p class="sidebar-label">MANAGEMENT</p>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="orders.html">Orders</a>
+            <a href="products.html" class="active">Drinks</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="reservations.html">Reservations</a>
+        </nav>
+        <a href="../index.html" class="sidebar-back">← Back to website</a>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div>
+                <p class="admin-eyebrow">CAFÉ BLOOM / MANAGEMENT</p>
+                <h1>Drinks & Products</h1>
+            </div>
+            <span class="admin-profile">Admin</span>
+        </header>
+
+        <section class="admin-content">
+            <div class="admin-page-intro">
+                <div>
+                    <h2>Your drink collection</h2>
+                    <p>Manage the drinks displayed on your café menu.</p>
+                </div>
+                <button class="admin-primary" onclick="addDrink()">+ Add a drink</button>
+            </div>
+
+            <div class="admin-stats">
+                <article class="admin-card">
+                    <p>Total drinks</p>
+                    <h2 id="drinkCount">0</h2>
+                    <span>Across all categories</span>
+                </article>
+                <article class="admin-card">
+                    <p>Matcha drinks</p>
+                    <h2 id="matchaCount">0</h2>
+                    <span>Your signature collection</span>
+                </article>
+                <article class="admin-card">
+                    <p>Coffee</p>
+                    <h2 id="coffeeCount">0</h2>
+                    <span>Coffee favourites</span>
+                </article>
+                <article class="admin-card">
+                    <p>Refreshers</p>
+                    <h2 id="refresherCount">0</h2>
+                    <span>Fresh and fruity</span>
+                </article>
+            </div>
+
+            <section class="admin-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Menu items</h2>
+                        <p>Current drinks and their menu prices.</p>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrap">
+                    <table class="admin-table" id="drinkTable">
+                        <thead>
+                            <tr>
+                                <th>Drink</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Availability</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="drinkTableBody">
+                            <tr><td colspan="5">Loading drinks...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        let products = [];
+        let categories = [];
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
+        }
+
+        async function loadDrinks() {
+            const tbody = document.getElementById("drinkTableBody");
+
+            try {
+                const response = await fetch("../backend/admin_products.php");
+                const data = await response.json();
+
+                if (!data.success) throw new Error(data.message);
+
+                products = data.products;
+                categories = data.categories;
+
+                renderDrinks();
+            } catch (error) {
+                console.error(error);
+                tbody.innerHTML = '<tr><td colspan="5">Unable to load drinks.</td></tr>';
+            }
+        }
+
+        function renderDrinks() {
+            const tbody = document.getElementById("drinkTableBody");
+
+            document.getElementById("drinkCount").textContent = products.length;
+
+            const countCategory = name => products.filter(
+                p => (p.category_name || "").toLowerCase() === name.toLowerCase()
+            ).length;
+
+            document.getElementById("matchaCount").textContent = countCategory("Matcha");
+            document.getElementById("coffeeCount").textContent = countCategory("Coffee");
+            document.getElementById("refresherCount").textContent = countCategory("Refreshers");
+
+            if (products.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5">No drinks found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = products.map(product => {
+                const available = Number(product.availability) === 1;
+
+                return `
+                    <tr>
+                        <td>${escapeHTML(product.product_name)}</td>
+                        <td>${escapeHTML(product.category_name || "Uncategorised")}</td>
+                        <td>₹${Number(product.price).toFixed(0)}</td>
+                        <td>
+                            <span class="status-pill ${available ? "completed" : "pending"}">
+                                ${available ? "Available" : "Unavailable"}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="admin-action"
+                                onclick="editDrink(${Number(product.product_id)})">
+                                Edit
+                            </button>
+                            <button class="admin-action"
+                                onclick="toggleAvailability(${Number(product.product_id)})">
+                                Change status
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        async function addDrink() {
+            const name = prompt("Enter the drink name:");
+            if (!name || !name.trim()) return;
+
+            const price = prompt("Enter the price (₹):");
+            if (!price || isNaN(price) || Number(price) <= 0) {
+                alert("Please enter a valid price.");
+                return;
+            }
+
+            const categoryList = categories.map(
+                (c, i) => `${i + 1}. ${c.category_name}`
+            ).join("\n");
+
+            const choice = prompt(
+                "Choose a category by number:\n" + categoryList
+            );
+
+            const categoryIndex = Number(choice) - 1;
+
+            if (!Number.isInteger(categoryIndex) ||
+                categoryIndex < 0 ||
+                categoryIndex >= categories.length) {
+                alert("Please select a valid category.");
+                return;
+            }
+
+            try {
+                const response = await fetch("../backend/admin_products.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: name.trim(),
+                        price: Number(price),
+                        category_id: Number(categories[categoryIndex].category_id)
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) throw new Error(data.message);
+
+                alert("Drink added successfully!");
+                await loadDrinks();
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function toggleAvailability(id) {
+            try {
+                const response = await fetch("../backend/update_product.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        product_id: id,
+                        action: "toggle"
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) throw new Error(data.message);
+
+                await loadDrinks();
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function editDrink(id) {
+            const product = products.find(p => Number(p.product_id) === id);
+            if (!product) return;
+
+            const name = prompt("Edit drink name:", product.product_name);
+            if (!name || !name.trim()) return;
+
+            const price = prompt("Edit drink price:", product.price);
+            if (!price || isNaN(price) || Number(price) <= 0) {
+                alert("Please enter a valid price.");
+                return;
+            }
+
+            try {
+                const response = await fetch("../backend/update_product.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        product_id: id,
+                        action: "edit",
+                        name: name.trim(),
+                        price: Number(price)
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) throw new Error(data.message);
+
+                alert("Drink updated successfully!");
+                await loadDrinks();
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadDrinks);
+    </script>
+
+</body>
+</html>

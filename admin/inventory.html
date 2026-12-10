@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory | Café Bloom Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="bloom-admin">
+
+    <aside class="admin-sidebar">
+        <a href="../index.html" class="admin-brand">café <span>bloom.</span></a>
+        <p class="sidebar-label">MANAGEMENT</p>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="orders.html">Orders</a>
+            <a href="products.html">Drinks</a>
+            <a href="inventory.html" class="active">Inventory</a>
+            <a href="reservations.html">Reservations</a>
+        </nav>
+        <a href="../index.html" class="sidebar-back">← Back to website</a>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div>
+                <p class="admin-eyebrow">CAFÉ BLOOM / MANAGEMENT</p>
+                <h1>Inventory</h1>
+            </div>
+            <span class="admin-profile">Admin</span>
+        </header>
+
+        <section class="admin-content">
+            <div class="admin-page-intro">
+                <div>
+                    <h2>Stock overview</h2>
+                    <p>Monitor ingredients and keep your café stocked.</p>
+                </div>
+                <button class="admin-primary" onclick="addIngredient()">+ Add ingredient</button>
+            </div>
+
+            <div class="admin-stats">
+                <article class="admin-card">
+                    <p>Total ingredients</p>
+                    <h2 id="ingredientCount">0</h2>
+                    <span>Items being tracked</span>
+                </article>
+                <article class="admin-card">
+                    <p>In stock</p>
+                    <h2 id="inStockCount">0</h2>
+                    <span>Healthy stock levels</span>
+                </article>
+                <article class="admin-card">
+                    <p>Low stock</p>
+                    <h2 id="lowStockCount">0</h2>
+                    <span>Needs attention</span>
+                </article>
+                <article class="admin-card">
+                    <p>Out of stock</p>
+                    <h2 id="outStockCount">0</h2>
+                    <span>Restock required</span>
+                </article>
+            </div>
+
+            <section class="admin-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Ingredient stock</h2>
+                        <p>Current estimated quantities in storage.</p>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrap">
+                    <table class="admin-table" id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th>Ingredient</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Stock level</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryBody">
+                            <tr><td colspan="5">Loading inventory...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        const inventoryAPI = "../backend/admin_inventory.php";
+
+        async function loadInventory() {
+            try {
+                const response = await fetch(inventoryAPI);
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.message || "Unable to load inventory.");
+                }
+
+                document.getElementById("ingredientCount").textContent =
+                    String(data.stats.total).padStart(2, "0");
+
+                document.getElementById("inStockCount").textContent =
+                    String(data.stats.in).padStart(2, "0");
+
+                document.getElementById("lowStockCount").textContent =
+                    String(data.stats.low).padStart(2, "0");
+
+                document.getElementById("outStockCount").textContent =
+                    String(data.stats.out).padStart(2, "0");
+
+                const tbody = document.getElementById("inventoryBody");
+                tbody.innerHTML = "";
+
+                data.ingredients.forEach(item => {
+                    const row = document.createElement("tr");
+
+                    const name = document.createElement("td");
+                    name.textContent = item.ingredient_name;
+
+                    const category = document.createElement("td");
+                    category.textContent = item.category;
+
+                    const quantity = document.createElement("td");
+                    quantity.textContent = `${Number(item.quantity)} ${item.unit}`;
+
+                    const statusCell = document.createElement("td");
+                    const status = document.createElement("span");
+
+                    if (item.status === "out") {
+                        status.textContent = "Out of stock";
+                        status.className = "status-pill cancelled";
+                    } else if (item.status === "low") {
+                        status.textContent = "Low stock";
+                        status.className = "status-pill pending";
+                    } else {
+                        status.textContent = "In stock";
+                        status.className = "status-pill completed";
+                    }
+
+                    statusCell.appendChild(status);
+
+                    const action = document.createElement("td");
+                    const button = document.createElement("button");
+                    button.className = "admin-action";
+                    button.textContent = "Restock";
+                    button.onclick = () => restock(item.ingredient_id, item.quantity, item.unit);
+
+                    action.appendChild(button);
+
+                    row.append(name, category, quantity, statusCell, action);
+                    tbody.appendChild(row);
+                });
+
+                if (data.ingredients.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5">No ingredients found.</td></tr>';
+                }
+
+            } catch (error) {
+                alert(error.message);
+                console.error(error);
+            }
+        }
+
+        async function restock(id, currentQuantity, unit) {
+            const amount = prompt(
+                `Enter the new stock quantity in ${unit}:`,
+                currentQuantity
+            );
+
+            if (amount === null || amount.trim() === "") return;
+
+            const quantity = Number(amount);
+
+            if (!Number.isFinite(quantity) || quantity < 0) {
+                alert("Please enter a valid quantity.");
+                return;
+            }
+
+            try {
+                const response = await fetch(inventoryAPI, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        action: "update",
+                        id: id,
+                        quantity: quantity
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) throw new Error(data.message);
+
+                await loadInventory();
+                alert("Stock quantity updated successfully!");
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        async function addIngredient() {
+            const name = prompt("Enter ingredient name:");
+            if (!name || !name.trim()) return;
+
+            const category = prompt("Enter ingredient category:");
+            if (!category || !category.trim()) return;
+
+            const unit = prompt("Enter unit (kg, litre, bottles, etc.):");
+            if (!unit || !unit.trim()) return;
+
+            const quantityInput = prompt("Enter current quantity:", "0");
+            if (quantityInput === null) return;
+
+            const minimumInput = prompt("Enter minimum stock quantity:", "1");
+            if (minimumInput === null) return;
+
+            const quantity = Number(quantityInput);
+            const minimum = Number(minimumInput);
+
+            if (
+                !Number.isFinite(quantity) || quantity < 0 ||
+                !Number.isFinite(minimum) || minimum < 0
+            ) {
+                alert("Please enter valid quantities.");
+                return;
+            }
+
+            try {
+                const response = await fetch(inventoryAPI, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        action: "add",
+                        name: name.trim(),
+                        category: category.trim(),
+                        unit: unit.trim(),
+                        quantity: quantity,
+                        minimum: minimum
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) throw new Error(data.message);
+
+                await loadInventory();
+                alert("Ingredient added successfully!");
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        loadInventory();
+    </script>
+</body>
+</html>

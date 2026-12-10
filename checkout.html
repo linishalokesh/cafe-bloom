@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Café Bloom</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="logo">café bloom<span>.</span></a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Shop</a>
+        <a href="about.html">Our Story</a>
+        <a href="reservations.html">Reservations</a>
+        <a href="cart.html">Bag</a>
+    </nav>
+</header>
+
+<main class="editorial-form-page">
+    <div class="form-page-heading">
+        <p class="eyebrow">ALMOST YOURS</p>
+        <h1>Let's make it <em>yours.</em></h1>
+        <p>Just a few details before your order is ready.</p>
+    </div>
+
+    <form class="editorial-form" onsubmit="placeOrder(event)">
+        <h2>Delivery details</h2>
+
+        <label for="customerName">Full name</label>
+        <input type="text" id="customerName" name="name"
+               placeholder="Your name" required>
+
+        <label for="customerEmail">Email address</label>
+        <input type="email" id="customerEmail" name="email"
+               placeholder="you@example.com" required>
+
+        <label for="customerPhone">Phone number</label>
+        <input type="tel" id="customerPhone" name="phone"
+               placeholder="Your phone number" required>
+
+        <label for="customerAddress">Delivery address</label>
+        <textarea id="customerAddress" name="address"
+                  placeholder="Enter your complete address" required></textarea>
+
+        <label for="paymentMethod">Payment method</label>
+        <select id="paymentMethod" name="payment" required>
+            <option value="">Choose a payment method</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary form-submit">
+            Place my order
+        </button>
+
+        <a href="cart.html" class="form-back-link">← Back to your bag</a>
+    </form>
+</main>
+
+<footer class="bloom-footer">
+    <a href="index.html" class="logo">café bloom<span>.</span></a>
+    <p>A little pause in your everyday.</p>
+    <span>© 2026 Café Bloom</span>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

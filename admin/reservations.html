@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations | Café Bloom Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="bloom-admin">
+
+    <aside class="admin-sidebar">
+        <a href="../index.html" class="admin-brand">café <span>bloom.</span></a>
+        <p class="sidebar-label">MANAGEMENT</p>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="orders.html">Orders</a>
+            <a href="products.html">Drinks</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="reservations.html" class="active">Reservations</a>
+        </nav>
+        <a href="../index.html" class="sidebar-back">← Back to website</a>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div>
+                <p class="admin-eyebrow">CAFÉ BLOOM / MANAGEMENT</p>
+                <h1>Reservations</h1>
+            </div>
+            <span class="admin-profile">Admin</span>
+        </header>
+
+        <section class="admin-content">
+            <div class="admin-page-intro">
+                <div>
+                    <h2>Table reservations</h2>
+                    <p>View and manage customer table bookings.</p>
+                </div>
+            </div>
+
+            <div class="admin-stats">
+                <article class="admin-card">
+                    <p>Total bookings</p>
+                    <h2 id="totalBookings">0</h2>
+                    <span>Bookings received</span>
+                </article>
+                <article class="admin-card">
+                    <p>Upcoming</p>
+                    <h2 id="upcomingBookings">0</h2>
+                    <span>Future reservations</span>
+                </article>
+                <article class="admin-card">
+                    <p>Confirmed</p>
+                    <h2 id="confirmedBookings">0</h2>
+                    <span>Approved bookings</span>
+                </article>
+                <article class="admin-card">
+                    <p>Pending</p>
+                    <h2 id="pendingBookings">0</h2>
+                    <span>Awaiting confirmation</span>
+                </article>
+            </div>
+
+            <section class="admin-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Booking requests</h2>
+                        <p>Customer reservation details and status.</p>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Guests</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservationsTable">
+                            <tr><td colspan="7">Loading reservations...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script>
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[char]);
+        }
+
+        async function loadReservations() {
+            const table = document.getElementById("reservationsTable");
+
+            try {
+                const response = await fetch("../backend/admin_reservations.php");
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to load reservations.");
+                }
+
+                document.getElementById("totalBookings").textContent = data.stats.total;
+                document.getElementById("upcomingBookings").textContent = data.stats.upcoming;
+                document.getElementById("confirmedBookings").textContent = data.stats.confirmed;
+                document.getElementById("pendingBookings").textContent = data.stats.pending;
+
+                if (!data.reservations || data.reservations.length === 0) {
+                    table.innerHTML = '<tr><td colspan="7">No reservations found yet.</td></tr>';
+                    return;
+                }
+
+                table.innerHTML = data.reservations.map(reservation => {
+                    const status = String(reservation.status || "pending").toLowerCase();
+                    const id = Number(reservation.reservation_id);
+
+                    let action = "—";
+
+                    if (status === "pending") {
+                        action = `<button class="admin-action" onclick="updateReservation(${id}, 'confirmed')">Confirm</button>`;
+                    } else if (status === "confirmed") {
+                        action = `<button class="admin-action" onclick="updateReservation(${id}, 'cancelled')">Cancel</button>`;
+                    }
+
+                    const statusClass = status === "confirmed"
+                        ? "completed"
+                        : status === "cancelled" ? "cancelled" : "pending";
+
+                    return `
+                        <tr>
+                            <td>#RS${String(id).padStart(3, "0")}</td>
+                            <td>${escapeHTML(reservation.customer_name)}</td>
+                            <td>${escapeHTML(reservation.booking_date)}</td>
+                            <td>${escapeHTML(reservation.booking_time)}</td>
+                            <td>${escapeHTML(reservation.guests)}</td>
+                            <td>
+                                <span class="status-pill ${statusClass}">
+                                    ${escapeHTML(status.charAt(0).toUpperCase() + status.slice(1))}
+                                </span>
+                            </td>
+                            <td>${action}</td>
+                        </tr>
+                    `;
+                }).join("");
+
+            } catch (error) {
+                console.error("Reservation loading error:", error);
+                table.innerHTML = '<tr><td colspan="7">Unable to load reservations. Please refresh.</td></tr>';
+            }
+        }
+
+        async function updateReservation(id, status) {
+            try {
+                const response = await fetch("../backend/update_reservation.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        reservation_id: id,
+                        status: status
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Unable to update reservation.");
+                }
+
+                alert(data.message);
+                await loadReservations();
+
+            } catch (error) {
+                console.error(error);
+                alert(error.message);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadReservations);
+    </script>
+
+</body>
+</html>
